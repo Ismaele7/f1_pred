@@ -8,13 +8,13 @@
   - Cache FastF1 e flag CLI `--force-refresh`.
   - Normalizzazione temporale (UTC) e filtraggio eventi già conclusi.
   - Parsing sessioni `Q` e `R` con chiave univoca `(year, round_number, driver_code)`.
-  - Salvataggio tabelle con conteggi e NA:
-    - `sessions`: 220 righe, air/temp missing 220, anno 2021‑2026.
-    - `qualifying_results`: 2213 righe, NA in q1/q2/q3 (47/596/1146), anno 2021‑2026.
-    - `race_results`: 2214 righe, NA in `avg_clean_lap_sec` (2214), anno 2021‑2026.
+  - Salvataggio tabelle con conteggi e NA (aggiornato `--force-refresh`):
+    - `sessions`: 232 righe (2021: 42, 2022: 38, 2023: 34, 2024: 48, 2025: 42, 2026: 28), NA in `air_temp_avg` / `track_temp_avg` (232).
+    - `qualifying_results`: 2345 righe (2021: 419, 2022: 380, 2023: 340, 2024: 479, 2025: 419, 2026: 308), NA in `q1_sec` / `q2_sec` / `q3_sec` (70/649/1229).
+    - `race_results`: 2346 righe (2021: 420, 2022: 380, 2023: 340, 2024: 479, 2025: 419, 2026: 308), NA in `avg_clean_lap_sec` (2346).
   - Transazioni atomiche per weekend e cancellazione sicura con `--force-refresh`.
-- Database `data/f1.db` popolato con stagioni 2021‑2026, verificato con conteggi e valori mancanti.
+- Popolamento `2021–2026` di `data/f1.db` completato e verificato.
 
 ## Prossimo Task
 
-- **Task 3:** esplorazione e diagnostica dei dati (`src/eda_report.py`). Caricare le tabelle, analizzare distribuzioni, valori mancanti e pattern temporali.
+- **Task 3:** `src/eda_report.py` — esplorazione e diagnostica dei dati (distribuzioni, valori mancanti, pattern temporali).
